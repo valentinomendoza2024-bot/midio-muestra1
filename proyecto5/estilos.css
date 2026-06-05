@@ -1,0 +1,186 @@
+/* Tipografía moderna y geométrica, muy usada en herramientas creativas */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-1: #8b5cf6; /* Púrpura vibrante */
+    --accent-2: #3b82f6; /* Azul brillante */
+    --accent-3: #ec4899; /* Rosa neón */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #0b0f19;
+    /* Fondo animado estilo Aurora */
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.15), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(59, 130, 246, 0.15), transparent 40%);
+    background-size: 200% 200%;
+    animation: auroraMove 15s ease infinite alternate;
+    padding: 20px;
+    color: var(--text-main);
+}
+
+/* Panel de Cristal */
+.container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    width: 100%;
+    max-width: 460px;
+    padding: 45px 40px;
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5);
+    /* Sutil borde de luz en la parte superior */
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    animation: floatIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+h1 {
+    font-size: 26px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 30px;
+    /* Texto con gradiente */
+    background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: -12px;
+    margin-left: 5px;
+}
+
+/* Entradas de datos fluidas */
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    font-size: 15px;
+    color: var(--text-main);
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    outline: none;
+    background: rgba(0, 0, 0, 0.4);
+    border-color: var(--accent-1);
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Estilo para los botones de opción (Radio) */
+.radio {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 15px 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.radio input[type="radio"] {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--text-muted);
+    border-radius: 50%;
+    margin-right: -15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.radio input[type="radio"]:checked {
+    border-color: var(--accent-3);
+    box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+}
+
+.radio input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px; height: 10px;
+    background: var(--accent-3);
+    border-radius: 50%;
+}
+
+/* Botón de acción con gradiente vibrante */
+button {
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 16px;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px -5px rgba(236, 72, 153, 0.4);
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 25px -5px rgba(139, 92, 246, 0.5);
+    filter: brightness(1.1);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* --- Animaciones --- */
+@keyframes auroraMove {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+    100% { background-position: 0% 100%; }
+}
+
+@keyframes floatIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
