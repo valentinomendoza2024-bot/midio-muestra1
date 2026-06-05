@@ -9,7 +9,7 @@
 <body>
     <div class="container">
         <h1>
-            Plantilla de Sueldo
+            Plantilla de Sueldo 2
         </h1>
 
             <form action="procesar.php" method="POST">
